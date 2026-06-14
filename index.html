@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Absensi Kelas X PPLG 2</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: white;
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Animasi */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        
+        .slide-in {
+            animation: slideIn 0.4s ease-out forwards;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 30px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            transform: translateY(-5px);
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 14px;
+        }
+        
+        .btn-primary {
+            background: #333;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #555;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            transition: border-color 0.3s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #333;
+            box-shadow: 0 0 0 3px rgba(51, 51, 51, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin-bottom: 30px;
+            border-radius: 12px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+        
+        .reminder-box {
+            background: #e8f4fd;
+            border-left: 4px solid #007bff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+        
+        .attendance-status {
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: 500;
+            text-align: center;
+            margin: 10px 0;
+        }
+        
+        .status-hadir {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-alpha {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-izin {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-sakit {
+            background: #cce7ff;
+            color: #004085;
+        }
+        
+        .login-form, .attendance-form, .register-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+        }
+        
+        .attendance-history {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .piket-reminder {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .time-display {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .day-display {
+            font-size: 1.5rem;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+        
+        .student-name {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Halaman Pembuka -->
+        <div id="home-page">
+            <div class="header">
+                <h1>Aplikasi Absensi Kelas X PPLG 2</h1>
+                <p>Sistem Absensi Digital untuk Siswa</p>
+            </div>
+            
+            <div class="card fade-in">
+                <div class="day-display" id="current-day">Hari Ini: Senin, 9 November 2025</div>
+                <div class="time-display" id="current-time">06:00:00</div>
+                <div class="student-name" id="welcome-name">Silakan Login Terlebih Dahulu</div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-primary" onclick="showLogin()">Lakukan Absensi</button>
+                </div>
+            </div>
+            
+            <div class="reminder-box slide-in">
+                <h3>Pengingat Harian</h3>
+                <p>⏰ Lakukan absensi sebelum pukul 07.15 WIB</p>
+                <p>📚 Jadwal pelajaran hari ini akan ditampilkan setelah login</p>
+            </div>
+        </div>
+        
+        <!-- Form Login -->
+        <div id="login-section" class="hidden">
+            <div class="card fade-in">
+                <h2>Login Absensi</h2>
+                <div class="login-form">
+                    <div class="form-group">
+                        <label for="login-name">Nama Lengkap</label>
+                        <input type="text" id="login-name" placeholder="Masukkan nama lengkap Anda">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-number">Nomor Absen</label>
+                        <input type="number" id="login-number" placeholder="Masukkan nomor absen">
+                    </div>
+                    <button class="btn btn-primary" onclick="login()">Login</button>
+                    <button class="btn btn-secondary" onclick="showRegister()" style="margin-left: 10px;">Daftar Baru</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Form Pendaftaran -->
+        <div id="register-section" class="hidden">
+            <div class="card fade-in">
+                <h2>Form Pendaftaran Siswa</h2>
+                <div class="register-form">
+                    <div class="form-group">
+                        <label for="reg-name">Nama Lengkap</label>
+                        <input type="text" id="reg-name" placeholder="Masukkan nama lengkap Anda">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-number">Nomor Absen</label>
+                        <input type="number" id="reg-number" placeholder="Masukkan nomor absen">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-class">Kelas</label>
+                        <input type="text" id="reg-class" value="X PPLG 2" readonly>
+                    </div>
+                    <button class="btn btn-primary" onclick="register()">Daftar</button>
+                    <button class="btn btn-secondary" onclick="showLoginFromRegister()" style="margin-left: 10px;">Kembali</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Form Absensi -->
+        <div id="attendance-section" class="hidden">
+            <div class="card fade-in">
+                <h2>Absensi Hari Ini</h2>
+                <div class="attendance-form">
+                    <div class="form-group">
+                        <label for="student-name">Nama Siswa</label>
+                        <input type="text" id="student-name" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="attendance-status">Status Kehadiran</label>
+                        <select id="attendance-status" onchange="toggleSakitField()">
+                            <option value="hadir">Hadir</option>
+                            <option value="izin">Izin</option>
+                            <option value="sakit">Sakit</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" id="sakit-field" style="display: none;">
+                        <label for="sakit-desc">Keterangan Sakit</label>
+                        <textarea id="sakit-desc" placeholder="Jelaskan sakit yang diderita..." rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="additional-notes">Keterangan Tambahan (Opsional)</label>
+                        <textarea id="additional-notes" placeholder="Catatan tambahan..." rows="2"></textarea>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="submitAttendance()">Kirim Absensi</button>
+                    <button class="btn btn-secondary" onclick="showHome()" style="margin-left: 10px;">Kembali</button>
+                </div>
+            </div>
+            
+            <!-- Jadwal Pelajaran -->
+            <div class="card slide-in">
+                <h3>Jadwal Pelajaran Hari Ini</h3>
+                <div class="schedule-item">
+                    <span>07.00 - 08.30</span>
+                    <span>Matematika</span>
+                </div>
+                <div class="schedule-item">
+                    <span>08.30 - 10.00</span>
+                    <span>Bahasa Indonesia</span>
+                </div>
+                <div class="schedule-item">
+                    <span>10.30 - 12.00</span>
+                    <span>Agama</span>
+                </div>
+                <div class="schedule-item">
+                    <span>13.00 - 14.30</span>
+                    <span>Pemrograman Dasar</span>
+                </div>
+                <div class="schedule-item">
+                    <span>14.30 - 16.00</span>
+                    <span>Praktikum</span>
+                </div>
+            </div>
+            
+            <!-- Riwayat Absensi -->
+            <div class="card slide-in">
+                <h3>Riwayat Absensi</h3>
+                <div style="margin-bottom: 20px;">
+                    <button class="btn btn-secondary" onclick="showWeeklyAttendance()">Tampilkan Minggu Ini</button>
+                    <button class="btn btn-secondary" onclick="showMonthlyAttendance()" style="margin-left: 10px;">Tampilkan Bulan Ini</button>
+                </div>
+                
+                <div class="attendance-history">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Nama</th>
+                                <th>Status</th>
+                                <th>Keterangan</th>
+                                <th>Waktu</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-history-body">
+                            
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Pengingat Piket -->
+            <div class="piket-reminder slide-in">
+                <h3>Pengingat Piket</h3>
+                <p>Piket hari ini: <strong>Ahmad Fauzi (01)</strong></p>
+                <p>Jangan lupa membersihkan kelas setelah pelajaran selesai!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data siswa (simulasi database)
+        let students = [
+            { name: "Ahmad Fauzi", number: 1, class: "X PPLG 2" },
+            { name: "Budi Santoso", number: 2, class: "X PPLG 2" },
+            { name: "Citra Lestari", number: 3, class: "X PPLG 2" }
+        ];
+        
+        let currentStudent = null;
+        
+        // Update waktu secara real-time
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('id-ID');
+            const dateString = now.toLocaleDateString('id-ID', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            document.getElementById('current-time').textContent = timeString;
+            document.getElementById('current-day').textContent = `Hari Ini: ${dateString}`;
+        }
+        
+        setInterval(updateTime, 1000);
+        updateTime();
+        
+        // Fungsi navigasi halaman
+        function showHome() {
+            document.getElementById('home-page').classList.remove('hidden');
+            document.getElementById('login-section').classList.add('hidden');
+            document.getElementById('register-section').classList.add('hidden');
+            document.getElementById('attendance-section').classList.add('hidden');
+            
+            if (currentStudent) {
+                document.getElementById('welcome-name').textContent = `Halo, ${currentStudent.name}`;
+            }
+        }
+        
+        function showLogin() {
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('login-section').classList.remove('hidden');
+            document.getElementById('register-section').classList.add('hidden');
+            document.getElementById('attendance-section').classList.add('hidden');
+        }
+        
+        function showRegister() {
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('login-section').classList.add('hidden');
+            document.getElementById('register-section').classList.remove('hidden');
+            document.getElementById('attendance-section').classList.add('hidden');
+        }
+        
+        function showLoginFromRegister() {
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('login-section').classList.remove('hidden');
+            document.getElementById('register-section').classList.add('hidden');
+            document.getElementById('attendance-section').classList.add('hidden');
+        }
+        
+        function showAttendance() {
+            if (!currentStudent) {
+                alert('Silakan login terlebih dahulu!');
+                showLogin();
+                return;
+            }
+            
+            document.getElementById('student-name').value = currentStudent.name;
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('login-section').classList.add('hidden');
+            document.getElementById('register-section').classList.add('hidden');
+            document.getElementById('attendance-section').classList.remove('hidden');
+        }
+        
+        // Fungsi login
+        function login() {
+            const name = document.getElementById('login-name').value.trim();
+            const number = parseInt(document.getElementById('login-number').value);
+            
+            if (!name || !number) {
+                alert('Silakan lengkapi semua field!');
+                return;
+            }
+            
+            const student = students.find(s => s.name.toLowerCase() === name.toLowerCase() && s.number === number);
+            
+            if (student) {
+                currentStudent = student;
+                document.getElementById('welcome-name').textContent = `Halo, ${student.name}`;
+                showAttendance();
+            } else {
+                alert('Data siswa tidak ditemukan. Silakan daftar terlebih dahulu.');
+            }
+        }
+        
+        // Fungsi register
+        function register() {
+            const name = document.getElementById('reg-name').value.trim();
+            const number = parseInt(document.getElementById('reg-number').value);
+            
+            if (!name || !number) {
+                alert('Silakan lengkapi semua field!');
+                return;
+            }
+            
+            // Cek apakah nomor absen sudah ada
+            const existingStudent = students.find(s => s.number === number);
+            if (existingStudent) {
+                alert('Nomor absen sudah terdaftar!');
+                return;
+            }
+            
+            const newStudent = {
+                name: name,
+                number: number,
+                class: "X PPLG 2"
+            };
+            
+            students.push(newStudent);
+            currentStudent = newStudent;
+            document.getElementById('welcome-name').textContent = `Halo, ${newStudent.name}`;
+            
+            alert('Pendaftaran berhasil! Silakan lanjutkan absensi.');
+            showAttendance();
+        }
+        
+        // Toggle field keterangan sakit
+        function toggleSakitField() {
+            const status = document.getElementById('attendance-status').value;
+            const sakitField = document.getElementById('sakit-field');
+            
+            if (status === 'sakit') {
+                sakitField.style.display = 'block';
+            } else {
+                sakitField.style.display = 'none';
+            }
+        }
+        
+        // Submit absensi
+        function submitAttendance() {
+            const status = document.getElementById('attendance-status').value;
+            const sakitDesc = document.getElementById('sakit-desc').value;
+            const additionalNotes = document.getElementById('additional-notes').value;
+            const now = new Date();
+            
+            // Cek apakah terlambat (setelah 07.15)
+            const currentHour = now.getHours();
+            const currentMinute = now.getMinutes();
+            let finalStatus = status;
+            
+            if (currentHour > 7 || (currentHour === 7 && currentMinute > 15)) {
+                if (status === 'hadir') {
+                    finalStatus = 'alpha';
+                    alert('⚠️ Anda terlambat! Status absensi diubah menjadi Alpha karena input setelah pukul 07.15 WIB');
+                }
+            }
+            
+            // Tampilkan peringatan jika alpha
+            if (finalStatus === 'alpha') {
+                alert('⚠️ PERINGATAN: Anda telah tercatat Alpha! Harap perhatikan waktu absensi.');
+            }
+            
+            // Simulasi penyimpanan data
+            const attendanceRecord = {
+                date: now.toLocaleDateString('id-ID'),
+                name: currentStudent.name,
+                status: finalStatus,
+                description: finalStatus === 'sakit' ? sakitDesc : (finalStatus === 'izin' ? additionalNotes : '-'),
+                time: now.toLocaleTimeString('id-ID')
+            };
+            
+            alert(`Absensi berhasil disimpan!\nStatus: ${finalStatus.toUpperCase()}`);
+            
+            // Reset form
+            document.getElementById('attendance-status').value = 'hadir';
+            document.getElementById('sakit-desc').value = '';
+            document.getElementById('additional-notes').value = '';
+            document.getElementById('sakit-field').style.display = 'none';
+            
+            // Update tampilan riwayat (simulasi)
+            updateAttendanceHistory(attendanceRecord);
+        }
+        
+        // Update riwayat absensi
+        function updateAttendanceHistory(record) {
+            const tbody = document.getElementById('attendance-history-body');
+            const row = document.createElement('tr');
+            
+            let statusClass = '';
+            let statusText = '';
+            
+            switch(record.status) {
+                case 'hadir':
+                    statusClass = 'status-hadir';
+                    statusText = 'Hadir';
+                    break;
+                case 'alpha':
+                    statusClass = 'status-alpha';
+                    statusText = 'Alpha';
+                    break;
+                case 'izin':
+                    statusClass = 'status-izin';
+                    statusText = 'Izin';
+                    break;
+                case 'sakit':
+                    statusClass = 'status-sakit';
+                    statusText = 'Sakit';
+                    break;
+            }
+            
+            row.innerHTML = `
+                <td>${record.date}</td>
+                <td>${record.name}</td>
+                <td><span class="attendance-status ${statusClass}">${statusText}</span></td>
+                <td>${record.description}</td>
+                <td>${record.time}</td>
+            `;
+            
+            tbody.insertBefore(row, tbody.firstChild);
+        }
+        
+        // Fungsi tampilan riwayat
+        function showWeeklyAttendance() {
+            alert('Menampilkan riwayat absensi minggu ini...');
+        }
+        
+        function showMonthlyAttendance() {
+            alert('Menampilkan riwayat absensi bulan ini...');
+        }
+        
+        // Inisialisasi
+        showHome();
+    </script>
+</body>
+</html>
+
